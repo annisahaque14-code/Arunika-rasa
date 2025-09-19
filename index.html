@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Interaktif Untukmu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .handwritten {
+            font-family: 'Caveat', cursive;
+        }
+        /* Animasi fade-in sederhana */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 max-w-2xl w-full text-center">
+        <!-- Header -->
+        <header class="mb-8">
+            <h1 class="handwritten text-5xl text-blue-600">Arunikarasa</h1>
+            <p class="text-slate-500 text-sm tracking-wider">real words - raw feelings.</p>
+        </header>
+
+        <!-- Area Pesan Interaktif -->
+        <main>
+            <div id="message-container" class="min-h-[150px] md:min-h-[200px] flex items-center justify-center p-4 border-2 border-dashed border-slate-200 rounded-lg mb-8">
+                <p id="message-display" class="text-slate-700 text-xl md:text-2xl leading-relaxed handwritten"></p>
+            </div>
+
+            <!-- Tombol Interaksi -->
+            <button id="next-button" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all duration-300 ease-in-out shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                Mulai Baca
+            </button>
+        </main>
+    </div>
+
+    <script>
+        // Kumpulan pesan dari gambar
+        const messages = [
+            "Selamat pagi!",
+            "Pagi ini, izinkan dirimu bernapas sejenak.",
+            "Ingatlah, hidup bukanlah perlombaan yang harus kau menangkan setiap hari.",
+            "Jangan terlalu keras pada dirimu, jangan terus menghakimi langkahmu.",
+            "Setiap detik yang kau jalani adalah bukti bahwa kamu masih berusaha.",
+            "Berbaiklah pada hatimu, ia sudah menanggung banyak hal.",
+            "Kamu tidak harus sempurna, cukup menjadi tulus dan setia pada prosesmu.",
+            "Percayalah, kamu sudah berjalan sejauh ini dengan kekuatan yang tidak selalu terlihat.",
+            "Santai saja, kamu baik-baik saja.",
+            "Semesta tidak menuntutmu untuk cepat, hanya untuk terus bergerak dengan ikhlas."
+        ];
+
+        let currentIndex = -1; // Dimulai dari -1 agar klik pertama menampilkan pesan pertama
+
+        const messageDisplay = document.getElementById('message-display');
+        const nextButton = document.getElementById('next-button');
+        const messageContainer = document.getElementById('message-container');
+
+        // Fungsi untuk menampilkan pesan selanjutnya
+        function showNextMessage() {
+            currentIndex++;
+            
+            // Hapus kelas animasi sebelum menambahkannya lagi
+            messageDisplay.classList.remove('fade-in');
+            
+            // Memicu reflow agar animasi bisa berjalan lagi
+            void messageDisplay.offsetWidth;
+
+            if (currentIndex < messages.length) {
+                messageDisplay.textContent = messages[currentIndex];
+                nextButton.textContent = "Lanjutkan";
+            } else {
+                messageDisplay.textContent = "Kamu hebat. Terima kasih sudah membaca sampai akhir. ✨";
+                nextButton.textContent = "Baca Ulang";
+                currentIndex = -1; // Reset untuk bisa mengulang
+            }
+
+            // Tambahkan kelas animasi
+            messageDisplay.classList.add('fade-in');
+        }
+
+        // Tampilkan pesan awal
+        messageDisplay.textContent = "Sentuh tombol di bawah untuk membaca pesan penyemangat untukmu.";
+        messageDisplay.classList.add('fade-in');
+
+
+        // Tambahkan event listener ke tombol
+        nextButton.addEventListener('click', showNextMessage);
+    </script>
+
+</body>
+</html>
